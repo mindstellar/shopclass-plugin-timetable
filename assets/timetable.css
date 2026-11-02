@@ -1,0 +1,37 @@
+/*
+ * This file is part of the Weekly Timetable plugin for Shopclass.
+ * Copyright (c) 2026 Navjot Tomer (Mindstellar) and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Layout only. Colours, fonts and the look of inputs and buttons come from the theme.
+ */
+.timetable-edit { display: grid; gap: .5rem; justify-items: start; }
+.timetable-edit__rows { display: grid; gap: .5rem; width: 100%; }
+.timetable-edit__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 8rem) minmax(0, 8rem) auto;
+    grid-template-areas: "day start end remove" "title title note note";
+    gap: .5rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+.timetable-edit__row > * { min-width: 0; width: 100%; }
+.timetable-edit__row > :nth-child(1) { grid-area: day; }
+.timetable-edit__row > :nth-child(2) { grid-area: start; }
+.timetable-edit__row > :nth-child(3) { grid-area: end; }
+.timetable-edit__row > :nth-child(4) { grid-area: title; }
+.timetable-edit__row > :nth-child(5) { grid-area: note; }
+.timetable-edit__row > :nth-child(6) { grid-area: remove; width: auto; }
+@media (max-width: 600px) {
+    .timetable-edit__row {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: "day day" "start end" "title title" "note note" "remove remove";
+    }
+    .timetable-edit__row > :nth-child(6) { justify-self: start; }
+}
+
+.timetable { display: grid; gap: .75rem; }
+.timetable__day ul { margin: .25rem 0 0; padding: 0; list-style: none; }
+.timetable__name { margin: 0; font-weight: 600; }
+.timetable__time { font-variant-numeric: tabular-nums; }
+.timetable__note { opacity: .75; }

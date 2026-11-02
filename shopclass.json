@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/package.schema.json",
+  "slug": "timetable",
+  "type": "plugin",
+  "modes": ["classifieds", "shop"],
+  "categories": [
+    "content-widgets"
+  ],
+  "tags": [
+    "timetable",
+    "schedule",
+    "classes",
+    "custom-fields"
+  ],
+  "short_description": "Lets posters add a weekly timetable of classes or sessions to a listing, shown by day on the listing page.",
+  "icon": "assets/icon.svg",
+  "license": "GPL-3.0-or-later",
+  "support": {
+    "issues": "https://github.com/mindstellar/shopclass-plugin-timetable/issues",
+    "docs": "https://github.com/mindstellar/shopclass-plugin-timetable#readme"
+  }
+}

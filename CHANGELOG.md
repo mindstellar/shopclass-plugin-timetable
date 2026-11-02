@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.1.0
+
+### New
+- Posters fill in a weekly timetable on the listing form: a row per session with a day, start, end, class and details.
+- The listing page shows the timetable by day, sorted by start time.
+- The timetable is saved in a Text area custom field picked under Plugins → Weekly Timetable. The settings page shows the categories where it appears, and how to use it.
+- Translation template in `languages/timetable.pot`.
