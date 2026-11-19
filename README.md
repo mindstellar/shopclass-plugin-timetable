@@ -21,7 +21,7 @@ with the listing if the plugin is turned off.
 
 1. Open Forms → Manage forms and open the form for the categories that need a timetable.
 2. Use Add field to add a **Text area** field, for example "Weekly timetable".
-3. Open Plugins → Weekly Timetable, pick that field under *Timetable field*, and save.
+3. Open Plugins → Weekly Timetable → Settings (Plugins → Weekly Timetable on Shopclass 7.0), pick that field under *Timetable field*, and save.
    *Where it shows* then lists the categories the field's form is set for.
 
 The settings page also has a short *How to use it* section.
