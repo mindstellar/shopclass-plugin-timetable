@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+### Changed
+- Admin pages are under Plugins → Weekly Timetable.
+
 ## 0.1.0
 
 ### New
