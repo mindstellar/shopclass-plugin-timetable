@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Times are picked as hour and minute in 24-hour form in every browser, a row has a Clear button, and a cleared or Safari-typed time no longer stops the listing saving.
+
 ## 0.1.1
 
 ### Changed

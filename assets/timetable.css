@@ -9,7 +9,7 @@
 .timetable-edit__rows { display: grid; gap: .5rem; width: 100%; }
 .timetable-edit__row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 8rem) minmax(0, 8rem) auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 10rem) minmax(0, 10rem) auto;
     grid-template-areas: "day start end remove" "title title note note";
     gap: .5rem;
     padding-bottom: .75rem;
@@ -22,6 +22,9 @@
 .timetable-edit__row > :nth-child(4) { grid-area: title; }
 .timetable-edit__row > :nth-child(5) { grid-area: note; }
 .timetable-edit__row > :nth-child(6) { grid-area: remove; width: auto; }
+.timetable-edit__time { display: flex; align-items: center; gap: .25rem; }
+.timetable-edit__time select { flex: 1 1 0; min-width: 0; }
+.timetable-edit__actions { display: flex; gap: .25rem; }
 @media (max-width: 600px) {
     .timetable-edit__row {
         grid-template-columns: 1fr 1fr;

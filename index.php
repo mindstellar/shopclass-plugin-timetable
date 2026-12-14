@@ -53,3 +53,4 @@ if (defined('OC_ADMIN') && OC_ADMIN) {
 
 osc_add_hook('footer', array(Plugin::class, 'editor'));
 osc_add_filter('osc_item_meta_textarea_value_filter', array(Plugin::class, 'view'));
+osc_add_filter('item_prepare_data', array(Plugin::class, 'clean'));

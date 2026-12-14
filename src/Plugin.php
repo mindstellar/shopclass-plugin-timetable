@@ -117,7 +117,8 @@ final class Plugin
         );
         $use = array(
             __('On the listing form, posters see rows instead of a text box. Each row is one session: a day, a start and end time, a class and details.', 'timetable'),
-            __('Add a session adds a row. Remove takes one away. A row with no time and no class is not saved.', 'timetable'),
+            __('Add a session adds a row. Clear empties a row and Remove takes one away. A row with no time and no class is not saved.', 'timetable'),
+            __('Times are picked as hour and minute, in 24-hour form.', 'timetable'),
             __('The listing page shows the sessions under each day, sorted by start time.', 'timetable'),
             __('The admin listing editor shows the plain text: one session per line, for example "Mon | 18:00 | 19:00 | Yoga | Beginners".', 'timetable'),
         );
@@ -162,6 +163,9 @@ final class Plugin
                 'note'   => __('Details', 'timetable'),
                 'add'    => __('Add a session', 'timetable'),
                 'remove' => __('Remove', 'timetable'),
+                'clear'  => __('Clear', 'timetable'),
+                'hour'   => __('hour', 'timetable'),
+                'minute' => __('minute', 'timetable'),
             ),
         );
         echo '<link rel="stylesheet" href="' . osc_esc_html(self::asset('assets/timetable.css')) . '">';
@@ -189,6 +193,28 @@ final class Plugin
         $styled = true;
 
         return $link . Timetable::render($byDay, self::dayNames());
+    }
+
+    /**
+     * The item_prepare_data filter: the posted timetable is saved with HH:MM times, and a
+     * cleared day is dropped, so whatever a browser sends never stops the listing saving.
+     *
+     * @param array<string,mixed> $aItem
+     *
+     * @return array<string,mixed>
+     */
+    public static function clean($aItem)
+    {
+        if (self::field() === '' || !is_array($aItem) || !is_array($aItem['meta'] ?? null)) {
+            return $aItem;
+        }
+        $field = \Field::getInstance()->findBySlug(self::field());
+        $id    = is_array($field) ? ($field['pk_i_id'] ?? null) : null;
+        if ($id !== null && is_string($aItem['meta'][$id] ?? null)) {
+            $aItem['meta'][$id] = Timetable::clean($aItem['meta'][$id]);
+        }
+
+        return $aItem;
     }
 
     /** Nothing to set up: the settings page makes its own preference. */

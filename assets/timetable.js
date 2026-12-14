@@ -50,11 +50,61 @@
         var rows = el('div', {className: 'timetable-edit__rows'});
         var add = el('button', {type: 'button', className: 'btn btn-secondary btn-sm timetable-edit__add', textContent: t.add});
 
+        // Two selects, hour 00-23 and minute in 5-minute steps, so every browser takes the time the same way.
+        function timeField(label, value) {
+            var m = /^(\d{1,2}):(\d{2})(?::[\d.]+)?\s*(?:([ap])\.?\s*m\.?)?$/i.exec((value || '').trim());
+            var hour = '';
+            if (m) {
+                var n = parseInt(m[1], 10);
+                if (m[3]) {
+                    n = n % 12 + (m[3].toLowerCase() === 'p' ? 12 : 0);
+                }
+                hour = n < 24 && parseInt(m[2], 10) < 60 ? ('0' + n).slice(-2) : '';
+            }
+            if (!hour) {
+                m = null;
+            }
+            var group = el('span', {className: 'timetable-edit__time', role: 'group', 'aria-label': label});
+            var h = el('select', {className: selectClass, 'aria-label': label + ' ' + t.hour});
+            var min = el('select', {className: selectClass, 'aria-label': label + ' ' + t.minute});
+            h.append(el('option', {value: '', textContent: '--'}));
+            min.append(el('option', {value: '', textContent: '--'}));
+            for (var i = 0; i < 24; i++) {
+                var hh = ('0' + i).slice(-2);
+                h.append(el('option', {value: hh, textContent: hh, selected: hh === hour}));
+            }
+            for (var j = 0; j < 60; j += 5) {
+                var mm = ('0' + j).slice(-2);
+                min.append(el('option', {value: mm, textContent: mm}));
+            }
+            if (m) {
+                // A saved minute off the 5-minute steps is kept.
+                if (!min.querySelector('option[value="' + m[2] + '"]')) {
+                    min.append(el('option', {value: m[2], textContent: m[2]}));
+                }
+                min.value = m[2];
+            }
+            h.addEventListener('change', function () {
+                if (h.value !== '' && min.value === '') {
+                    min.value = '00';
+                }
+            });
+            group.append(h, el('span', {textContent: ':', 'aria-hidden': 'true'}), min);
+            group.read = function () {
+                return h.value === '' ? '' : h.value + ':' + (min.value || '00');
+            };
+            group.clear = function () {
+                h.value = '';
+                min.value = '';
+            };
+            return group;
+        }
+
         function save() {
             // A row with no times and no class is not a session yet, so it is not saved.
             area.value = Array.prototype.map.call(rows.children, function (row) {
-                return Array.prototype.map.call(row.querySelectorAll('select, input'), function (input) {
-                    return clean(input.value);
+                return row.fields.map(function (field) {
+                    return clean(field.read ? field.read() : field.value);
                 });
             }).filter(function (p) {
                 return p[1] !== '' || p[2] !== '' || p[3] !== '';
@@ -70,19 +120,27 @@
             Object.keys(config.days).forEach(function (key) {
                 day.append(el('option', {value: key, textContent: config.days[key], selected: key === p[0]}));
             });
+            var start = timeField(t.start, p[1]);
+            var end = timeField(t.end, p[2]);
+            var title = el('input', {type: 'text', className: inputClass, value: p[3] || '', placeholder: t.title, 'aria-label': t.title});
+            var note = el('input', {type: 'text', className: inputClass, value: p[4] || '', placeholder: t.note, 'aria-label': t.note});
+            var actions = el('span', {className: 'timetable-edit__actions'});
+            var clear = el('button', {type: 'button', className: 'btn btn-sm timetable-edit__clear', textContent: t.clear});
             var remove = el('button', {type: 'button', className: 'btn btn-sm timetable-edit__remove', textContent: t.remove});
+            clear.addEventListener('click', function () {
+                start.clear();
+                end.clear();
+                title.value = '';
+                note.value = '';
+                save();
+            });
             remove.addEventListener('click', function () {
                 row.remove();
                 save();
             });
-            row.append(
-                day,
-                el('input', {type: 'time', className: inputClass, value: p[1] || '', 'aria-label': t.start}),
-                el('input', {type: 'time', className: inputClass, value: p[2] || '', 'aria-label': t.end}),
-                el('input', {type: 'text', className: inputClass, value: p[3] || '', placeholder: t.title, 'aria-label': t.title}),
-                el('input', {type: 'text', className: inputClass, value: p[4] || '', placeholder: t.note, 'aria-label': t.note}),
-                remove
-            );
+            actions.append(clear, remove);
+            row.fields = [day, start, end, title, note];
+            row.append(day, start, end, title, note, actions);
             rows.append(row);
             return row;
         }

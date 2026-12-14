@@ -12,31 +12,35 @@ msgstr ""
 msgid "%1$s (form: %2$s)"
 msgstr ""
 
-#: src/Plugin.php:163
+#: src/Plugin.php:164
 msgid "Add a session"
 msgstr ""
 
 #: src/Plugin.php:120
-msgid "Add a session adds a row. Remove takes one away. A row with no time and no class is not saved."
+msgid "Add a session adds a row. Clear empties a row and Remove takes one away. A row with no time and no class is not saved."
 msgstr ""
 
 #: src/Plugin.php:107
 msgid "Change them under %s."
 msgstr ""
 
-#: src/Plugin.php:161
+#: src/Plugin.php:162
 msgid "Class"
 msgstr ""
 
-#: src/Plugin.php:158
+#: src/Plugin.php:166
+msgid "Clear"
+msgstr ""
+
+#: src/Plugin.php:159
 msgid "Day"
 msgstr ""
 
-#: src/Plugin.php:162
+#: src/Plugin.php:163
 msgid "Details"
 msgstr ""
 
-#: src/Plugin.php:160
+#: src/Plugin.php:161
 msgid "End"
 msgstr ""
 
@@ -48,11 +52,11 @@ msgstr ""
 msgid "Forms → Manage forms"
 msgstr ""
 
-#: src/Plugin.php:142
+#: src/Plugin.php:143
 msgid "Friday"
 msgstr ""
 
-#: src/Plugin.php:126
+#: src/Plugin.php:127
 msgid "How posters use it"
 msgstr ""
 
@@ -60,7 +64,7 @@ msgstr ""
 msgid "How to use it"
 msgstr ""
 
-#: src/Plugin.php:138
+#: src/Plugin.php:139
 msgid "Monday"
 msgstr ""
 
@@ -88,15 +92,15 @@ msgstr ""
 msgid "Posters fill in a weekly timetable on the listing form, and the listing page shows it by day. The timetable is saved in a Text area custom field."
 msgstr ""
 
-#: src/Plugin.php:164
+#: src/Plugin.php:165
 msgid "Remove"
 msgstr ""
 
-#: src/Plugin.php:143
+#: src/Plugin.php:144
 msgid "Saturday"
 msgstr ""
 
-#: src/Plugin.php:124
+#: src/Plugin.php:125
 msgid "Set up"
 msgstr ""
 
@@ -104,11 +108,11 @@ msgstr ""
 msgid "Shows in these categories and their subcategories:"
 msgstr ""
 
-#: src/Plugin.php:159
+#: src/Plugin.php:160
 msgid "Start"
 msgstr ""
 
-#: src/Plugin.php:144
+#: src/Plugin.php:145
 msgid "Sunday"
 msgstr ""
 
@@ -116,11 +120,11 @@ msgstr ""
 msgid "The Text area field that holds the timetable. It shows only in the categories its form is set for."
 msgstr ""
 
-#: src/Plugin.php:122
+#: src/Plugin.php:123
 msgid "The admin listing editor shows the plain text: one session per line, for example \"Mon | 18:00 | 19:00 | Yoga | Beginners\"."
 msgstr ""
 
-#: src/Plugin.php:121
+#: src/Plugin.php:122
 msgid "The listing page shows the sessions under each day, sorted by start time."
 msgstr ""
 
@@ -132,8 +136,12 @@ msgstr ""
 msgid "This field is in no category yet, so posters do not see it. Set its form's categories under %s."
 msgstr ""
 
-#: src/Plugin.php:141
+#: src/Plugin.php:142
 msgid "Thursday"
+msgstr ""
+
+#: src/Plugin.php:121
+msgid "Times are picked as hour and minute, in 24-hour form."
 msgstr ""
 
 #: settings.php:33
@@ -141,7 +149,7 @@ msgstr ""
 msgid "Timetable field"
 msgstr ""
 
-#: src/Plugin.php:139
+#: src/Plugin.php:140
 msgid "Tuesday"
 msgstr ""
 
@@ -149,7 +157,7 @@ msgstr ""
 msgid "Use Add field to add a Text area field, for example \"Weekly timetable\"."
 msgstr ""
 
-#: src/Plugin.php:140
+#: src/Plugin.php:141
 msgid "Wednesday"
 msgstr ""
 
@@ -159,4 +167,12 @@ msgstr ""
 
 #: settings.php:50
 msgid "Where it shows"
+msgstr ""
+
+#: src/Plugin.php:167
+msgid "hour"
+msgstr ""
+
+#: src/Plugin.php:168
+msgid "minute"
 msgstr ""

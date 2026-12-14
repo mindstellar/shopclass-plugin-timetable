@@ -80,10 +80,51 @@ final class Timetable
         return $out . '</div>';
     }
 
-    /** "18:00" for a valid 24-hour time, else ''. */
-    private static function time(string $value): string
+    /**
+     * $text with each session line's times written as HH:MM, and session lines with no time
+     * and no class (a cleared day) taken out. Other lines are kept as they are.
+     */
+    public static function clean(string $text): string
     {
-        return preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $value) ? $value : '';
+        $lines = array();
+        foreach (preg_split('/\R/', $text) ?: array() as $line) {
+            $p = array_pad(array_map('trim', explode('|', $line)), 5, '');
+            if (!in_array($p[0], self::DAYS, true)) {
+                $lines[] = $line;
+                continue;
+            }
+            $p[1] = self::time($p[1]);
+            $p[2] = self::time($p[2]);
+            if ($p[1] !== '' || $p[3] !== '') {
+                $lines[] = rtrim(implode(' | ', $p));
+            }
+        }
+
+        return trim(implode("\n", $lines));
+    }
+
+    /**
+     * A time as HH:MM, or '' when it is empty or not a time. Takes what browsers send:
+     * "18:00", "18:00:00", "18:00:00.000", "6:00", "6:00 PM", "6:00pm" and "6:00 p.m.".
+     */
+    public static function time(string $value): string
+    {
+        if (!preg_match('/^(\d{1,2}):(\d{2})(?::\d{2}(?:\.\d+)?)?\s*(?:([ap])\.?\s*m\.?)?$/i', trim($value), $m)) {
+            return '';
+        }
+        $hour = (int) $m[1];
+        $half = strtolower($m[3] ?? '');
+        if ($half !== '') {
+            if ($hour < 1 || $hour > 12) {
+                return '';
+            }
+            $hour = $hour % 12 + ($half === 'p' ? 12 : 0);
+        }
+        if ($hour > 23 || (int) $m[2] > 59) {
+            return '';
+        }
+
+        return sprintf('%02d:%s', $hour, $m[2]);
     }
 
     private static function esc(string $value): string

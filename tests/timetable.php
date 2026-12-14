@@ -45,6 +45,18 @@ function osc_asset_url_versioned($url)
 {
     return $url . '?v=1';
 }
+final class Field
+{
+    public static function getInstance(): self
+    {
+        return new self();
+    }
+
+    public function findBySlug($slug)
+    {
+        return $slug === 'weekly-timetable' ? array('pk_i_id' => '7', 's_slug' => $slug) : array();
+    }
+}
 
 harness_section('reading the stored text');
 
@@ -56,6 +68,36 @@ pin('a session keeps its times, class and details', array('start' => '18:00', 'e
 pin('a time that is not HH:MM is dropped', array('', ''), array($byDay['Sun'][0]['start'], $byDay['Sun'][0]['end']));
 pin('empty text has no sessions', array(), Timetable::parse(''));
 pin('a line with only a day is not a session', array(), Timetable::parse("Mon |  |  |  | \nTue | | | | just a note"));
+
+harness_section('times as browsers send them');
+
+$times = array();
+foreach (array('18:00', '18:00:00', '18:00:00.000', '6:05', '06:05', '6:00 PM', '6:00pm', '6:00 p.m.', '12:30 AM', '12:30 PM', '', '  ', '24:00', '18:60', '13:00 PM', '9pm', 'abc') as $value) {
+    $times[$value] = Timetable::time($value);
+}
+pin('each is read as HH:MM, or empty when it is not a time', array(
+    '18:00' => '18:00', '18:00:00' => '18:00', '18:00:00.000' => '18:00', '6:05' => '06:05', '06:05' => '06:05',
+    '6:00 PM' => '18:00', '6:00pm' => '18:00', '6:00 p.m.' => '18:00', '12:30 AM' => '00:30', '12:30 PM' => '12:30',
+    '' => '', '  ' => '', '24:00' => '', '18:60' => '', '13:00 PM' => '', '9pm' => '', 'abc' => '',
+), $times);
+$safari = Timetable::parse('Tue | 6:30 PM | 19:45:00 | Spin |');
+pin('a Safari-style session is shown in 24-hour form', array('18:30', '19:45'), array($safari['Tue'][0]['start'], $safari['Tue'][0]['end']));
+
+harness_section('cleaning the posted text');
+
+pin(
+    'times are saved as HH:MM and a cleared day is dropped',
+    "Mon | 18:00 | 19:30 | Yoga | Mat\nOpen on bank holidays",
+    Timetable::clean("Mon | 6:00 PM | 19:30:00 | Yoga | Mat\nTue |  |  |  | \nWed | -- | -- |  | \nOpen on bank holidays")
+);
+pin('a timetable with every day cleared saves as empty', '', Timetable::clean("Mon |  |  |  | \r\nSun |  |  |  | "));
+pin('a class with a bad time keeps the class, not the time', 'Fri |  |  | Open mat |', Timetable::clean('Fri | 25:99 | xx | Open mat | '));
+$posted = array('title' => array('en_GB' => 'Gym'), 'meta' => array('7' => "Mon | 7:00 AM | 08:00:00 | Pilates | \nTue |  |  |  | ", '9' => 'Tue |  |  |  | '));
+$saved  = Plugin::clean($posted);
+pin('the save filter cleans the chosen field', 'Mon | 07:00 | 08:00 | Pilates |', $saved['meta']['7']);
+pin('and leaves other fields and values alone', array('Tue |  |  |  | ', array('en_GB' => 'Gym')), array($saved['meta']['9'], $saved['title']));
+pin('a post with only cleared days is not refused', array('7' => '', '9' => 'Tue |  |  |  | '), Plugin::clean(array('meta' => array('7' => "Mon |  |  |  | ", '9' => 'Tue |  |  |  | ')))['meta']);
+pin('a post with no custom fields passes through', array('title' => 'x'), Plugin::clean(array('title' => 'x')));
 
 harness_section('printing it');
 
