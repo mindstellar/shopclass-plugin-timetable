@@ -3,7 +3,7 @@
 Plugin Name: Weekly Timetable
 Plugin URI: https://github.com/mindstellar/shopclass-plugin-timetable
 Description: Lets posters add a weekly timetable of classes or sessions to a listing, and shows it on the listing page. It uses a Text area custom field you pick.
-Version: 0.1.1
+Version: 0.1.2
 Author: Navjot Tomer (Mindstellar)
 Author URI: https://mindstellar.com
 Short Name: timetable
