@@ -10,7 +10,7 @@ The week can start on Sunday, show as a grid, and be edited in rows in the admin
 - The admin's listing editor has the session rows.
 
 ### Fixed
-- Editing a listing no longer drops timetable lines that are not sessions.
+- Editing a listing no longer drops timetable lines that are not sessions, and the listing page shows them.
 
 ## 0.1.3
 

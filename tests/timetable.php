@@ -126,6 +126,14 @@ check('a stored entity is not escaped twice', str_contains($out, 'Yoga &amp; Str
 check('the stylesheet is linked once', substr_count($out . Plugin::view($core, $meta), 'timetable.css') === 1);
 pin('another field is left as core printed it', $core, Plugin::view($core, array('s_slug' => 'other', 's_value' => 'Mon | 1 | 2 | x |')));
 pin('a value with no sessions is left as core printed it', 'plain', Plugin::view('plain', array('s_slug' => 'weekly-timetable', 's_value' => 'just text')));
+$mixed = Plugin::view($core, array('s_slug' => 'weekly-timetable', 's_value' => "Open daily &lt;b&gt;\r\nMon | 18:00 | 19:00 | Yoga |\n\nClosed on holidays"));
+$at    = static fn (string $s): int => (int) strpos($mixed, $s);
+check(
+    'other lines show, escaped, above and below the timetable as written',
+    $at('<p>Open daily &lt;b&gt;</p>') < $at('class="timetable"') && $at('class="timetable"') < $at('<p>Closed on holidays</p>'),
+    $mixed
+);
+
 harness_section('week start');
 
 $two = array('s_slug' => 'weekly-timetable', 's_value' => "Mon | 18:00 | 19:00 | Yoga |\nSun | 09:00 | 10:00 | Swim |");

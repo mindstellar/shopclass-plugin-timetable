@@ -56,6 +56,27 @@ final class Timetable
     }
 
     /**
+     * The lines of $text that are not session lines: those above the first session line, and the rest.
+     *
+     * @return array{0:array<int,string>,1:array<int,string>}
+     */
+    public static function others(string $text): array
+    {
+        $out  = array(array(), array());
+        $part = 0;
+        foreach (preg_split('/\R/', $text) ?: array() as $line) {
+            $line = trim($line);
+            if (in_array(trim(explode('|', $line)[0]), self::DAYS, true)) {
+                $part = 1;
+            } elseif ($line !== '') {
+                $out[$part][] = $line;
+            }
+        }
+
+        return $out;
+    }
+
+    /**
      * The timetable as HTML: a heading per day and a line per session. Every value is escaped.
      * As a week grid, days with no session are printed too, for their empty columns.
      *

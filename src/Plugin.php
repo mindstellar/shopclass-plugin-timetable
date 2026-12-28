@@ -209,7 +209,8 @@ final class Plugin
         if (self::field() === '' || !is_array($meta) || ($meta['s_slug'] ?? '') !== self::field()) {
             return $html;
         }
-        $byDay = Timetable::parse(html_entity_decode((string) ($meta['s_value'] ?? ''), ENT_QUOTES, 'UTF-8'));
+        $text  = html_entity_decode((string) ($meta['s_value'] ?? ''), ENT_QUOTES, 'UTF-8');
+        $byDay = Timetable::parse($text);
         if ($byDay === array()) {
             return $html;
         }
@@ -217,7 +218,11 @@ final class Plugin
         $link   = $styled ? '' : '<link rel="stylesheet" href="' . osc_esc_html(self::asset('assets/timetable.css')) . '">';
         $styled = true;
 
-        return $link . Timetable::render($byDay, self::dayNames(), osc_get_preference('layout', self::PAGE) === 'week');
+        list($before, $after) = array_map(static function (array $lines): string {
+            return $lines === array() ? '' : '<p>' . implode('<br>', array_map('osc_esc_html', $lines)) . '</p>';
+        }, Timetable::others($text));
+
+        return $link . $before . Timetable::render($byDay, self::dayNames(), osc_get_preference('layout', self::PAGE) === 'week') . $after;
     }
 
     /**
