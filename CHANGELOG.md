@@ -9,6 +9,9 @@ The week can start on Sunday, show as a grid, and be edited in rows in the admin
 - A *Show as* setting: a list, or a week grid on wide screens.
 - The admin's listing editor has the session rows.
 
+### Fixed
+- Editing a listing no longer drops timetable lines that are not sessions.
+
 ## 0.1.3
 
 ### Changed

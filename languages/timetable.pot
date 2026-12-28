@@ -139,7 +139,7 @@ msgid "The Text area field that holds the timetable. It shows only in the catego
 msgstr ""
 
 #: src/Plugin.php:123
-msgid "The admin listing editor has the same rows. A text with other lines in it stays a plain text box there."
+msgid "The admin listing editor has the same rows. A text with other lines in it stays a plain text box on both forms."
 msgstr ""
 
 #: src/Plugin.php:122

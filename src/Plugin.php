@@ -120,7 +120,7 @@ final class Plugin
             __('Add a session adds a row. Clear empties a row and Remove takes one away. A row with no time and no class is not saved.', 'timetable'),
             __('Times are picked as hour and minute, in 24-hour form.', 'timetable'),
             __('The listing page shows the sessions under each day, sorted by start time.', 'timetable'),
-            __('The admin listing editor has the same rows. A text with other lines in it stays a plain text box there.', 'timetable'),
+            __('The admin listing editor has the same rows. A text with other lines in it stays a plain text box on both forms.', 'timetable'),
         );
         echo '<p><strong>' . osc_esc_html(__('Set up', 'timetable')) . '</strong></p><ol><li>'
             . implode('</li><li>', array_map('osc_esc_html', $steps)) . '</li></ol>'

@@ -51,8 +51,8 @@
         var lines = area.value.split(/\r?\n/).map(function (line) {
             return line.split('|').map(function (s) { return s.trim(); });
         });
-        // The admin must see everything that is stored, so other text keeps the plain box.
-        if (config.admin && lines.some(function (p) { return !config.days[p[0]] && p.join('') !== ''; })) {
+        // Text that is not sessions would be lost in rows, so it keeps the plain box.
+        if (lines.some(function (p) { return !config.days[p[0]] && p.join('') !== ''; })) {
             return;
         }
         var box = el('div', {className: 'timetable-edit'});

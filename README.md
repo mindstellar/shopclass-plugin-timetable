@@ -36,7 +36,8 @@ The settings page also has a short *How to use it* section.
   `Mon | 18:00 | 19:00 | Yoga | Beginners`.
 - The listing page shows the sessions under each day, sorted by start time. The week grid shows all
   seven days side by side, and is the list on narrow screens.
-- The admin's listing editor has the same rows. A text with other lines in it stays a plain text box there.
+- The admin's listing editor has the same rows. On both forms, a text with other
+  lines in it stays a plain text box.
 - Uninstall removes the plugin's settings. The field and its values stay.
 
 ## Theme notes
