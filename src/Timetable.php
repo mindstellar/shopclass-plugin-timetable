@@ -57,15 +57,23 @@ final class Timetable
 
     /**
      * The timetable as HTML: a heading per day and a line per session. Every value is escaped.
+     * As a week grid, days with no session are printed too, for their empty columns.
      *
      * @param array<string,array<int,array{start:string,end:string,title:string,note:string}>> $byDay from parse()
-     * @param array<string,string>                                                            $dayNames day key => shown name
+     * @param array<string,string>                                                            $dayNames day key => shown name, in shown order
      */
-    public static function render(array $byDay, array $dayNames): string
+    public static function render(array $byDay, array $dayNames, bool $week = false): string
     {
-        $out = '<div class="timetable">';
-        foreach ($byDay as $day => $sessions) {
-            $out .= '<div class="timetable__day"><p class="timetable__name">' . self::esc($dayNames[$day] ?? $day) . '</p><ul>';
+        $out = $week ? '<div class="timetable timetable--week">' : '<div class="timetable">';
+        foreach ($dayNames as $day => $name) {
+            $sessions = $byDay[$day] ?? array();
+            if ($sessions === array()) {
+                if ($week) {
+                    $out .= '<div class="timetable__day timetable__day--empty"><p class="timetable__name">' . self::esc($name) . '</p></div>';
+                }
+                continue;
+            }
+            $out .= '<div class="timetable__day"><p class="timetable__name">' . self::esc($name) . '</p><ul>';
             foreach ($sessions as $s) {
                 $time = $s['start'] . ($s['end'] !== '' ? '–' . $s['end'] : '');
                 $out .= '<li>'

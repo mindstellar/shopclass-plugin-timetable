@@ -53,6 +53,26 @@ return array(
             )),
         ),
         array(
+            'title'  => __('Display', 'timetable'),
+            'fields' => array(
+                array(
+                    'type'    => 'select',
+                    'name'    => 'week_start',
+                    'label'   => __('Week starts on', 'timetable'),
+                    'default' => 'mon',
+                    'options' => array('mon' => __('Monday', 'timetable'), 'sun' => __('Sunday', 'timetable')),
+                ),
+                array(
+                    'type'    => 'select',
+                    'name'    => 'layout',
+                    'label'   => __('Show as', 'timetable'),
+                    'help'    => __('How the listing page shows the timetable. The week grid turns into the list on small screens.', 'timetable'),
+                    'default' => 'list',
+                    'options' => array('list' => __('List', 'timetable'), 'week' => __('Week grid', 'timetable')),
+                ),
+            ),
+        ),
+        array(
             'title'  => __('How to use it', 'timetable'),
             'fields' => array(
                 array(

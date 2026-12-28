@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Weekly Timetable 0.1.1\n"
+"Project-Id-Version: Weekly Timetable 0.1.3\n"
 "Report-Msgid-Bugs-To: https://github.com/mindstellar/shopclass-plugin-timetable/issues\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -12,7 +12,7 @@ msgstr ""
 msgid "%1$s (form: %2$s)"
 msgstr ""
 
-#: src/Plugin.php:164
+#: src/Plugin.php:189
 msgid "Add a session"
 msgstr ""
 
@@ -24,23 +24,27 @@ msgstr ""
 msgid "Change them under %s."
 msgstr ""
 
-#: src/Plugin.php:162
+#: src/Plugin.php:187
 msgid "Class"
 msgstr ""
 
-#: src/Plugin.php:166
+#: src/Plugin.php:191
 msgid "Clear"
 msgstr ""
 
-#: src/Plugin.php:159
+#: src/Plugin.php:184
 msgid "Day"
 msgstr ""
 
-#: src/Plugin.php:163
+#: src/Plugin.php:188
 msgid "Details"
 msgstr ""
 
-#: src/Plugin.php:161
+#: settings.php:56
+msgid "Display"
+msgstr ""
+
+#: src/Plugin.php:186
 msgid "End"
 msgstr ""
 
@@ -60,10 +64,19 @@ msgstr ""
 msgid "How posters use it"
 msgstr ""
 
-#: settings.php:56
+#: settings.php:69
+msgid "How the listing page shows the timetable. The week grid turns into the list on small screens."
+msgstr ""
+
+#: settings.php:76
 msgid "How to use it"
 msgstr ""
 
+#: settings.php:71
+msgid "List"
+msgstr ""
+
+#: settings.php:63
 #: src/Plugin.php:139
 msgid "Monday"
 msgstr ""
@@ -92,7 +105,7 @@ msgstr ""
 msgid "Posters fill in a weekly timetable on the listing form, and the listing page shows it by day. The timetable is saved in a Text area custom field."
 msgstr ""
 
-#: src/Plugin.php:165
+#: src/Plugin.php:190
 msgid "Remove"
 msgstr ""
 
@@ -104,14 +117,19 @@ msgstr ""
 msgid "Set up"
 msgstr ""
 
+#: settings.php:68
+msgid "Show as"
+msgstr ""
+
 #: src/Plugin.php:106
 msgid "Shows in these categories and their subcategories:"
 msgstr ""
 
-#: src/Plugin.php:160
+#: src/Plugin.php:185
 msgid "Start"
 msgstr ""
 
+#: settings.php:63
 #: src/Plugin.php:145
 msgid "Sunday"
 msgstr ""
@@ -121,7 +139,7 @@ msgid "The Text area field that holds the timetable. It shows only in the catego
 msgstr ""
 
 #: src/Plugin.php:123
-msgid "The admin listing editor shows the plain text: one session per line, for example \"Mon | 18:00 | 19:00 | Yoga | Beginners\"."
+msgid "The admin listing editor has the same rows. A text with other lines in it stays a plain text box there."
 msgstr ""
 
 #: src/Plugin.php:122
@@ -161,6 +179,14 @@ msgstr ""
 msgid "Wednesday"
 msgstr ""
 
+#: settings.php:71
+msgid "Week grid"
+msgstr ""
+
+#: settings.php:61
+msgid "Week starts on"
+msgstr ""
+
 #: settings.php:22
 msgid "Weekly Timetable"
 msgstr ""
@@ -169,10 +195,10 @@ msgstr ""
 msgid "Where it shows"
 msgstr ""
 
-#: src/Plugin.php:167
+#: src/Plugin.php:192
 msgid "hour"
 msgstr ""
 
-#: src/Plugin.php:168
+#: src/Plugin.php:193
 msgid "minute"
 msgstr ""

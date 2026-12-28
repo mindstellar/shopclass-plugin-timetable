@@ -46,6 +46,7 @@ osc_add_hook(osc_plugin_path(__FILE__) . '_uninstall', array(Plugin::class, 'uni
 // The settings page lists the Text area fields, so it is built only in the admin.
 if (defined('OC_ADMIN') && OC_ADMIN) {
     osc_register_settings_page(Plugin::PAGE, require __DIR__ . '/settings.php');
+    osc_add_hook('admin_footer', array(Plugin::class, 'adminEditor'));
     osc_add_hook(osc_plugin_path(__FILE__) . '_configure', static function () {
         osc_redirect_to(osc_settings_page_url(Plugin::PAGE));
     });

@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace mindstellar\timetable;
 
 /**
- * The wiring: the chosen field, the form editor and the listing view.
+ * The wiring: the settings, the form editor and the listing view.
  */
 final class Plugin
 {
@@ -120,7 +120,7 @@ final class Plugin
             __('Add a session adds a row. Clear empties a row and Remove takes one away. A row with no time and no class is not saved.', 'timetable'),
             __('Times are picked as hour and minute, in 24-hour form.', 'timetable'),
             __('The listing page shows the sessions under each day, sorted by start time.', 'timetable'),
-            __('The admin listing editor shows the plain text: one session per line, for example "Mon | 18:00 | 19:00 | Yoga | Beginners".', 'timetable'),
+            __('The admin listing editor has the same rows. A text with other lines in it stays a plain text box there.', 'timetable'),
         );
         echo '<p><strong>' . osc_esc_html(__('Set up', 'timetable')) . '</strong></p><ol><li>'
             . implode('</li><li>', array_map('osc_esc_html', $steps)) . '</li></ol>'
@@ -129,13 +129,13 @@ final class Plugin
     }
 
     /**
-     * Shown day names, by stored day key.
+     * Shown day names, by stored day key, from the day the week starts on.
      *
      * @return array<string,string>
      */
     public static function dayNames(): array
     {
-        return array_combine(Timetable::DAYS, array(
+        $names = array_combine(Timetable::DAYS, array(
             __('Monday', 'timetable'),
             __('Tuesday', 'timetable'),
             __('Wednesday', 'timetable'),
@@ -144,6 +144,8 @@ final class Plugin
             __('Saturday', 'timetable'),
             __('Sunday', 'timetable'),
         ));
+
+        return osc_get_preference('week_start', self::PAGE) === 'sun' ? array('Sun' => $names['Sun']) + $names : $names;
     }
 
     /** The footer hook: on the publish and edit forms, load the editor for the chosen field. */
@@ -152,7 +154,30 @@ final class Plugin
         if (self::field() === '' || (!osc_is_publish_page() && !osc_is_edit_page())) {
             return;
         }
-        $config = array(
+        self::loadEditor();
+    }
+
+    /** The admin_footer hook: the same editor on the admin's add and edit listing screens. */
+    public static function adminEditor(): void
+    {
+        $actions = array('post', 'post_item', 'item_edit', 'item_edit_post');
+        if (self::field() === '' || \Params::getParam('page') !== 'items' || !in_array(\Params::getParam('action'), $actions, true)) {
+            return;
+        }
+        self::loadEditor(array(
+            'admin'   => true,
+            'classes' => array(
+                'input'  => 'form-control form-control-sm',
+                'select' => 'form-select form-select-sm',
+                'button' => 'btn btn-dim btn-sm',
+            ),
+        ));
+    }
+
+    /** @param array<string,mixed> $extra settings for the script beyond the field and words */
+    private static function loadEditor(array $extra = array()): void
+    {
+        $config = $extra + array(
             'field' => 'meta_' . self::field(),
             'days'  => self::dayNames(),
             'text'  => array(
@@ -192,7 +217,7 @@ final class Plugin
         $link   = $styled ? '' : '<link rel="stylesheet" href="' . osc_esc_html(self::asset('assets/timetable.css')) . '">';
         $styled = true;
 
-        return $link . Timetable::render($byDay, self::dayNames());
+        return $link . Timetable::render($byDay, self::dayNames(), osc_get_preference('layout', self::PAGE) === 'week');
     }
 
     /**
@@ -222,10 +247,12 @@ final class Plugin
     {
     }
 
-    /** Remove the stored setting. The field and its values stay with core. */
+    /** Remove the stored settings. The field and its values stay with core. */
     public static function uninstall(): void
     {
-        osc_delete_preference('field', self::PAGE);
+        foreach (array('field', 'week_start', 'layout') as $key) {
+            osc_delete_preference($key, self::PAGE);
+        }
     }
 
     /** Versioned URL of a file in this plugin. */

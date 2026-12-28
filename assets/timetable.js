@@ -14,6 +14,7 @@
         return;
     }
     var t = config.text;
+    var classes = config.classes || {};
 
     function el(tag, props) {
         var e = document.createElement(tag);
@@ -44,11 +45,19 @@
             var other = form.querySelector(selector);
             return other ? other.className : '';
         };
-        var inputClass = like('input[type="text"]:not([hidden])');
-        var selectClass = like('select');
+        var inputClass = classes.input || like('input[type="text"]:not([hidden])');
+        var selectClass = classes.select || like('select');
+        var buttonClass = classes.button || 'btn btn-sm';
+        var lines = area.value.split(/\r?\n/).map(function (line) {
+            return line.split('|').map(function (s) { return s.trim(); });
+        });
+        // The admin must see everything that is stored, so other text keeps the plain box.
+        if (config.admin && lines.some(function (p) { return !config.days[p[0]] && p.join('') !== ''; })) {
+            return;
+        }
         var box = el('div', {className: 'timetable-edit'});
         var rows = el('div', {className: 'timetable-edit__rows'});
-        var add = el('button', {type: 'button', className: 'btn btn-secondary btn-sm timetable-edit__add', textContent: t.add});
+        var add = el('button', {type: 'button', className: (classes.button || 'btn btn-secondary btn-sm') + ' timetable-edit__add', textContent: t.add});
 
         // Two selects, hour 00-23 and minute in 5-minute steps, so every browser takes the time the same way.
         function timeField(label, value) {
@@ -113,6 +122,12 @@
             }).join('\n');
         }
 
+        // A click changes the text too, so the form is told.
+        function changed() {
+            save();
+            area.dispatchEvent(new Event('change', {bubbles: true}));
+        }
+
         function addRow(p) {
             p = p || [];
             var row = el('div', {className: 'timetable-edit__row'});
@@ -125,18 +140,18 @@
             var title = el('input', {type: 'text', className: inputClass, value: p[3] || '', placeholder: t.title, 'aria-label': t.title});
             var note = el('input', {type: 'text', className: inputClass, value: p[4] || '', placeholder: t.note, 'aria-label': t.note});
             var actions = el('span', {className: 'timetable-edit__actions'});
-            var clear = el('button', {type: 'button', className: 'btn btn-sm timetable-edit__clear', textContent: t.clear});
-            var remove = el('button', {type: 'button', className: 'btn btn-sm timetable-edit__remove', textContent: t.remove});
+            var clear = el('button', {type: 'button', className: buttonClass + ' timetable-edit__clear', textContent: t.clear});
+            var remove = el('button', {type: 'button', className: buttonClass + ' timetable-edit__remove', textContent: t.remove});
             clear.addEventListener('click', function () {
                 start.clear();
                 end.clear();
                 title.value = '';
                 note.value = '';
-                save();
+                changed();
             });
             remove.addEventListener('click', function () {
                 row.remove();
-                save();
+                changed();
             });
             actions.append(clear, remove);
             row.fields = [day, start, end, title, note];
@@ -145,8 +160,7 @@
             return row;
         }
 
-        area.value.split(/\r?\n/).forEach(function (line) {
-            var p = line.split('|').map(function (s) { return s.trim(); });
+        lines.forEach(function (p) {
             if (config.days[p[0]]) {
                 addRow(p);
             }
@@ -166,7 +180,10 @@
         area.required = false;
         area.hidden = true;
         area.after(box);
-        save();
+        // In the admin, opening a listing must not count as a change.
+        if (!config.admin) {
+            save();
+        }
     }
 
     build();

@@ -38,3 +38,18 @@
 .timetable__name { margin: 0; font-weight: 600; }
 .timetable__time { font-variant-numeric: tabular-nums; }
 .timetable__note { opacity: .75; }
+
+/* The week grid is the plain list until the screen is wide enough. */
+.timetable--week .timetable__day--empty { display: none; }
+@media (min-width: 48rem) {
+    .timetable--week { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; font-size: .875em; overflow-wrap: anywhere; }
+    .timetable--week .timetable__day,
+    .timetable--week .timetable__day--empty {
+        display: block;
+        padding: .5rem .375rem;
+        border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+    }
+    .timetable--week .timetable__day + .timetable__day { border-inline-start-width: 0; }
+    .timetable--week li { margin-top: .5rem; }
+    .timetable--week li > * { display: block; }
+}

@@ -45,6 +45,13 @@ function osc_asset_url_versioned($url)
 {
     return $url . '?v=1';
 }
+final class Params
+{
+    public static function getParam($key)
+    {
+        return $GLOBALS['params'][$key] ?? '';
+    }
+}
 final class Field
 {
     public static function getInstance(): self
@@ -119,7 +126,52 @@ check('a stored entity is not escaped twice', str_contains($out, 'Yoga &amp; Str
 check('the stylesheet is linked once', substr_count($out . Plugin::view($core, $meta), 'timetable.css') === 1);
 pin('another field is left as core printed it', $core, Plugin::view($core, array('s_slug' => 'other', 's_value' => 'Mon | 1 | 2 | x |')));
 pin('a value with no sessions is left as core printed it', 'plain', Plugin::view('plain', array('s_slug' => 'weekly-timetable', 's_value' => 'just text')));
+harness_section('week start');
+
+$two = array('s_slug' => 'weekly-timetable', 's_value' => "Mon | 18:00 | 19:00 | Yoga |\nSun | 09:00 | 10:00 | Swim |");
+/** The day names in the order the listing prints them. */
+$shown = static function (string $html): array {
+    preg_match_all('/class="timetable__name">([^<]+)</', $html, $m);
+
+    return $m[1];
+};
+pin('Monday is first until it is changed', array('Monday', 'Sunday'), $shown(Plugin::view($core, $two)));
+$GLOBALS['prefs']['week_start'] = 'sun';
+pin('a week from Sunday lists Sunday first', array('Sunday', 'Monday'), $shown(Plugin::view($core, $two)));
+pin('the editor gets the days in that order, under the same keys', array('Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'), array_keys(Plugin::dayNames()));
+pin('each key keeps its own name', array('Sunday', 'Saturday'), array(Plugin::dayNames()['Sun'], Plugin::dayNames()['Sat']));
+
+harness_section('the week grid');
+
+$list = Plugin::view($core, $two);
+check('the list has no empty days and no grid class', !str_contains($list, 'timetable--week') && substr_count($list, 'class="timetable__name"') === 2, $list);
+$GLOBALS['prefs']['layout'] = 'week';
+$week = Plugin::view($core, $two);
+check('the grid keeps the list class and adds its own', str_contains($week, 'class="timetable timetable--week"'), $week);
+pin('the grid has all seven days in week order', array('Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'), $shown($week));
+pin('days without a session are marked empty', 5, substr_count($week, 'timetable__day--empty'));
+check('the sessions are printed in the grid', str_contains($week, '09:00–10:00') && str_contains($week, '<strong>Yoga</strong>'), $week);
+unset($GLOBALS['prefs']['week_start'], $GLOBALS['prefs']['layout']);
+
+harness_section('the admin listing editor');
+
+/** What the admin footer prints for a request. */
+$admin = static function (string $page, string $action): string {
+    $GLOBALS['params'] = array('page' => $page, 'action' => $action);
+    ob_start();
+    Plugin::adminEditor();
+
+    return (string) ob_get_clean();
+};
+foreach (array('post', 'post_item', 'item_edit', 'item_edit_post') as $action) {
+    check("the editor loads on action $action", str_contains($admin('items', $action), 'timetable.js'));
+}
+$out = $admin('items', 'item_edit');
+check('it names the chosen field and uses admin classes', str_contains($out, '"field":"meta_weekly-timetable"') && str_contains($out, 'form-select'), $out);
+pin('not on the listing table', '', $admin('items', ''));
+pin('not on another admin page', '', $admin('users', 'item_edit'));
 $GLOBALS['prefs']['field'] = '';
+pin('not with no field chosen', '', $admin('items', 'item_edit'));
 pin('with no field chosen nothing changes', $core, Plugin::view($core, $meta));
 
 exit(harness_result());

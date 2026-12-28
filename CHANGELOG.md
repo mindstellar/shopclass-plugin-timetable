@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+
+The week can start on Sunday, show as a grid, and be edited in rows in the admin.
+
+### New
+- A *Week starts on* setting: Monday or Sunday.
+- A *Show as* setting: a list, or a week grid on wide screens.
+- The admin's listing editor has the session rows.
+
 ## 0.1.3
 
 ### Changed

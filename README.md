@@ -24,6 +24,8 @@ with the listing if the plugin is turned off.
 3. Open Plugins → Weekly Timetable → Settings (Plugins → Weekly Timetable on Shopclass 7.0), pick that field under *Timetable field*, and save.
    *Where it shows* then lists the categories the field's form is set for.
 
+Under *Display*, *Week starts on* picks Monday or Sunday, and *Show as* picks a list or a week grid.
+
 The settings page also has a short *How to use it* section.
 
 ## How it works
@@ -32,15 +34,17 @@ The settings page also has a short *How to use it* section.
   an end time, a class and details. *Add a session* adds a row.
 - Each row is saved as one line of the Text area, for example
   `Mon | 18:00 | 19:00 | Yoga | Beginners`.
-- The listing page shows the sessions under each day, sorted by start time.
-- The admin's listing editor shows the plain lines. They can be edited there in the same format.
-- Uninstall removes the plugin's one setting. The field and its values stay.
+- The listing page shows the sessions under each day, sorted by start time. The week grid shows all
+  seven days side by side, and is the list on narrow screens.
+- The admin's listing editor has the same rows. A text with other lines in it stays a plain text box there.
+- Uninstall removes the plugin's settings. The field and its values stay.
 
 ## Theme notes
 
 The plugin sets layout only. Inputs and buttons use the theme's own styles. The listing view
 uses these classes: `timetable`, `timetable__day`, `timetable__name`, `timetable__time`,
-`timetable__note`.
+`timetable__note`. The week grid adds `timetable--week` and, on a day with no session,
+`timetable__day--empty`.
 
 ## Translate
 
